@@ -7,6 +7,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Fixed
 
+- `arabizi_to_arabic()` now selects a hamza seat (`أ`/`ؤ`/`ئ`) for medial apostrophes preceded by a consonant using the following vowel (defaulting to `أ` between two consonants so no medial apostrophe emits a bare `ء`), while preserving word-final bare `ء` (`shay'` -> `شيء`) and preceding-vowel precedence when opposing vowels flank the apostrophe, issue #464.
 - `arabizi_to_arabic()` now converts `jama3a`, `talib`, `emte7an`, `shughl`, `muwazzaf` and `rayes` to جامعة, طالب, امتحان, شغل, موظف and رئيس (were `جمعة`, `تليب`, `امتحن`, `شوغل`, `مووززف`, `ريس`), issue #453.
 - `is_arabizi()` now recognizes Arabic presentation-form letters as Arabic script, so pasted text containing them is not misclassified as Latin-only Arabizi (#441).
 - `arabizi_to_arabic()` now converts `feteer`, `ta3meya`, `fetar`, `3asha`, `ghada` and `5obz` to فطير, طعمية, فطار, عشا, غدا and خبز (were `فتير`, `تعمية`, `فتر`, `عشة`, `غدة`, `خوبز`), issue #451.
